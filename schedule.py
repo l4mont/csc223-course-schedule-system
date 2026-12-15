@@ -66,3 +66,42 @@ class Schedule:
     def all_entries(self) -> list[ScheduleItem]:
         """Return all rows in display order, without exposing the dictionary."""
         return self._sorted(self.__entries.values())
+
+    def get_section(self, subject: str, catalog: str, section: str) -> ScheduleItem | None:
+        """Retrieve one complete normalized key in average O(1), or return None."""
+        return self.__entries.get(normalize_key(subject, catalog, section))
+
+    @staticmethod
+    def _criterion(value: str | None) -> str:
+        """Treat None or whitespace as an omitted criterion; reject other types."""
+        if value is None:
+            return ""
+        if not isinstance(value, str):
+            raise ValueError("Search criteria must be text.")
+        return value.strip()
+
+    def search(self, subject: str | None = None, catalog: str | None = None,
+               section: str | None = None, instructor: str | None = None) -> list[ScheduleItem]:
+        """Return sorted records matching every nonblank criterion exactly.
+
+        Instructor matches only the case-insensitive surname before the first
+        comma. Reject an all-blank request. A complete key narrows candidates
+        by direct lookup; partial and surname searches scan stored records.
+        """
+        subject = self._criterion(subject).upper()
+        catalog = self._criterion(catalog)
+        section = self._criterion(section).upper()
+        surname = self._criterion(instructor).casefold()
+        if not any((subject, catalog, section, surname)):
+            raise ValueError("Enter at least one search field.")
+        if subject and catalog and section:
+            item = self.get_section(subject, catalog, section)
+            candidates = [] if item is None else [item]
+        else:
+            candidates = self.__entries.values()
+        matches = [item for item in candidates
+                   if (not subject or item.subject == subject)
+                   and (not catalog or item.catalog == catalog)
+                   and (not section or item.section == section)
+                   and (not surname or item.instructor.split(",", 1)[0].strip().casefold() == surname)]
+        return self._sorted(matches)

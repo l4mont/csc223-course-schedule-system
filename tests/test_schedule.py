@@ -94,5 +94,58 @@ class CsvLoadingTests(unittest.TestCase):
         self.assertEqual(schedule.all_entries(), [])
 
 
+class SearchTests(unittest.TestCase):
+    def setUp(self):
+        self.schedule = Schedule()
+        self.first = make_item("BIO", "141", "D01", "Smith,Jordan")
+        self.second = make_item("BIO", "141", "D02", "Jones,Avery")
+        self.third = make_item("CSC", "223", "D01", "SMITH,Taylor")
+        for item in (self.third, self.second, self.first):
+            self.schedule.add_entry(item)
+
+    def test_exact_key_normalizes_user_input(self):
+        self.assertIs(self.schedule.get_section(" bio ", " 141 ", " d01 "), self.first)
+
+    def test_unknown_full_key_returns_none(self):
+        self.assertIsNone(self.schedule.get_section("BIO", "141", "D99"))
+
+    def test_subject_only_is_sorted(self):
+        self.assertEqual(self.schedule.search(subject="bio"), [self.first, self.second])
+
+    def test_subject_and_catalog_filters(self):
+        self.assertEqual(self.schedule.search(subject=" BIO ", catalog="141"),
+                         [self.first, self.second])
+
+    def test_section_only_is_supported(self):
+        self.assertEqual(self.schedule.search(section=" d01 "), [self.first, self.third])
+
+    def test_surname_is_case_insensitive_and_exact(self):
+        self.assertEqual(self.schedule.search(instructor=" sMiTh "), [self.first, self.third])
+        self.assertEqual(self.schedule.search(instructor="Smi"), [])
+
+    def test_combined_fields_and_surname_narrow_result(self):
+        self.assertEqual(self.schedule.search(subject="BIO", catalog="141", instructor="jones"),
+                         [self.second])
+
+    def test_complete_key_and_wrong_surname_do_not_match(self):
+        self.assertEqual(self.schedule.search("BIO", "141", "D01", "Jones"), [])
+
+    def test_no_match_and_catalog_prefix_are_not_matches(self):
+        self.assertEqual(self.schedule.search(subject="ZZZ"), [])
+        self.assertEqual(self.schedule.search(catalog="14"), [])
+
+    def test_blank_search_and_incomplete_full_key_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "at least one"):
+            self.schedule.search(" ", "", None, " ")
+        with self.assertRaises(ValueError):
+            self.schedule.get_section("BIO", "141", " ")
+
+    def test_search_does_not_modify_storage(self):
+        before = self.schedule.all_entries()
+        self.schedule.search(instructor="Smith")
+        self.assertEqual(self.schedule.all_entries(), before)
+        self.assertEqual(self.schedule.search("BIO", "141", "D01"), [self.first])
+
+
 if __name__ == "__main__":
     unittest.main()
