@@ -1,0 +1,69 @@
+{
+  "stored": 173,
+  "warnings": [
+    "CSV line 167: Duplicate key ('UMS', '107', 'D01'): later record skipped."
+  ],
+  "known_rows": [
+    {
+      "key": [
+        "BIO",
+        "141",
+        "D01"
+      ],
+      "instructor": "Abrahams,Shaheem",
+      "units": 4,
+      "enrollment": 19,
+      "capacity": 30
+    },
+    {
+      "key": [
+        "BIO",
+        "142",
+        "D01"
+      ],
+      "instructor": "Abrahams,Shaheem",
+      "units": 4,
+      "enrollment": 22,
+      "capacity": 30
+    },
+    {
+      "key": [
+        "ITE",
+        "115",
+        "D01"
+      ],
+      "instructor": "Jones,Doretha",
+      "units": 3,
+      "enrollment": 19,
+      "capacity": 24
+    }
+  ],
+  "Abrahams_keys": [
+    [
+      "BIO",
+      "141",
+      "D01"
+    ],
+    [
+      "BIO",
+      "142",
+      "D01"
+    ],
+    [
+      "BIO",
+      "142",
+      "D01L"
+    ],
+    [
+      "BIO",
+      "142",
+      "D02"
+    ],
+    [
+      "BIO",
+      "142",
+      "D02L"
+    ]
+  ],
+  "source_unchanged": true
+}

@@ -1,0 +1,40 @@
+test_broken_csv_quotes_stop_loading (test_schedule.CsvEdgeTests.test_broken_csv_quotes_stop_loading) ... ok
+test_duplicate_csv_warning_identifies_line_and_retains_first (test_schedule.CsvEdgeTests.test_duplicate_csv_warning_identifies_line_and_retains_first) ... ok
+test_extra_csv_field_is_reported (test_schedule.CsvEdgeTests.test_extra_csv_field_is_reported) ... ok
+test_missing_required_text_and_negative_numeric_rows_are_skipped (test_schedule.CsvEdgeTests.test_missing_required_text_and_negative_numeric_rows_are_skipped) ... ok
+test_nonstring_search_criteria_are_rejected (test_schedule.CsvEdgeTests.test_nonstring_search_criteria_are_rejected) ... ok
+test_truncated_row_is_reported (test_schedule.CsvEdgeTests.test_truncated_row_is_reported) ... ok
+test_duplicate_warns_and_keeps_first_record (test_schedule.CsvLoadingTests.test_duplicate_warns_and_keeps_first_record) ... ok
+test_empty_collection_returns_a_separate_list (test_schedule.CsvLoadingTests.test_empty_collection_returns_a_separate_list) ... ok
+test_malformed_numeric_row_is_skipped_with_warning (test_schedule.CsvLoadingTests.test_malformed_numeric_row_is_skipped_with_warning) ... ok
+test_missing_column_stops_loading (test_schedule.CsvLoadingTests.test_missing_column_stops_loading) ... ok
+test_missing_file_raises_file_not_found (test_schedule.CsvLoadingTests.test_missing_file_raises_file_not_found) ... ok
+test_valid_csv_loads_all_rows_and_numeric_types (test_schedule.CsvLoadingTests.test_valid_csv_loads_all_rows_and_numeric_types) ... ok
+test_display_all_and_incomplete_full_key (test_schedule.MenuTests.test_display_all_and_incomplete_full_key) ... ok
+test_end_of_input_exits_cleanly (test_schedule.MenuTests.test_end_of_input_exits_cleanly) ... ok
+test_full_key_search_then_exit (test_schedule.MenuTests.test_full_key_search_then_exit) ... ok
+test_invalid_choice_no_match_and_blank_search_recover (test_schedule.MenuTests.test_invalid_choice_no_match_and_blank_search_recover) ... ok
+test_missing_csv_is_reported_without_a_traceback (test_schedule.MenuTests.test_missing_csv_is_reported_without_a_traceback) ... ok
+test_surname_and_combined_menu_options (test_schedule.MenuTests.test_surname_and_combined_menu_options) ... ok
+test_display_includes_all_fields (test_schedule.ScheduleItemTests.test_display_includes_all_fields) ... ok
+test_invalid_record_is_rejected (test_schedule.ScheduleItemTests.test_invalid_record_is_rejected) ... ok
+test_key_is_normalized_and_catalog_remains_text (test_schedule.ScheduleItemTests.test_key_is_normalized_and_catalog_remains_text) ... ok
+test_record_is_frozen (test_schedule.ScheduleItemTests.test_record_is_frozen) ... ok
+test_blank_search_and_incomplete_full_key_are_rejected (test_schedule.SearchTests.test_blank_search_and_incomplete_full_key_are_rejected) ... ok
+test_combined_fields_and_surname_narrow_result (test_schedule.SearchTests.test_combined_fields_and_surname_narrow_result) ... ok
+test_complete_key_and_wrong_surname_do_not_match (test_schedule.SearchTests.test_complete_key_and_wrong_surname_do_not_match) ... ok
+test_exact_key_normalizes_user_input (test_schedule.SearchTests.test_exact_key_normalizes_user_input) ... ok
+test_no_match_and_catalog_prefix_are_not_matches (test_schedule.SearchTests.test_no_match_and_catalog_prefix_are_not_matches) ... ok
+test_search_does_not_modify_storage (test_schedule.SearchTests.test_search_does_not_modify_storage) ... ok
+test_section_only_is_supported (test_schedule.SearchTests.test_section_only_is_supported) ... ok
+test_subject_and_catalog_filters (test_schedule.SearchTests.test_subject_and_catalog_filters) ... ok
+test_subject_only_is_sorted (test_schedule.SearchTests.test_subject_only_is_sorted) ... ok
+test_surname_is_case_insensitive_and_exact (test_schedule.SearchTests.test_surname_is_case_insensitive_and_exact) ... ok
+test_unknown_full_key_returns_none (test_schedule.SearchTests.test_unknown_full_key_returns_none) ... ok
+test_full_surname_search_includes_all_lecture_and_lab_rows (test_schedule.SuppliedCsvTests.test_full_surname_search_includes_all_lecture_and_lab_rows) ... ok
+test_known_source_rows_and_read_only_loading (test_schedule.SuppliedCsvTests.test_known_source_rows_and_read_only_loading) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.539s
+
+OK

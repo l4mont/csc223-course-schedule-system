@@ -1,0 +1,36 @@
+Recorded console run: python main.py
+Input lines supplied in order: ['9', '3', 'ZZZ', '', '', '0']
+
+Loaded 173 course sections from courses.csv.
+Warning: CSV line 167: Duplicate key ('UMS', '107', 'D01'): later record skipped.
+
+COURSE SCHEDULE SYSTEM
+1. Display the full schedule
+2. Find a course section by full key
+3. Search by any combination of key fields
+4. Search by instructor surname
+5. Search by key fields AND instructor surname
+0. Exit
+Choice: Invalid selection. Choose 0 through 5.
+
+COURSE SCHEDULE SYSTEM
+1. Display the full schedule
+2. Find a course section by full key
+3. Search by any combination of key fields
+4. Search by instructor surname
+5. Search by key fields AND instructor surname
+0. Exit
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+Subject: Catalog: Section: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+----------------------------------------------------------------------
+No matching courses found.
+Total results: 0
+
+COURSE SCHEDULE SYSTEM
+1. Display the full schedule
+2. Find a course section by full key
+3. Search by any combination of key fields
+4. Search by instructor surname
+5. Search by key fields AND instructor surname
+0. Exit
+Choice: Goodbye.

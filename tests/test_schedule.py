@@ -196,5 +196,70 @@ class MenuTests(unittest.TestCase):
         self.assertIn("Goodbye.", text)
 
 
+class CsvEdgeTests(unittest.TestCase):
+    setUp = CsvLoadingTests.setUp
+    write_rows = CsvLoadingTests.write_rows
+
+    def test_duplicate_csv_warning_identifies_line_and_retains_first(self):
+        self.write_rows([["BIO", "141", "D01", "DED", "8W1", "4", "12", "30", "Smith,Jordan"],
+                         ["bio", "141", "d01", "DED", "8W1", "4", "22", "30", "Jones,Avery"]])
+        schedule = Schedule()
+        self.assertEqual(schedule.load_csv(self.path), 1)
+        self.assertEqual(schedule.get_section("BIO", "141", "D01").instructor, "Smith,Jordan")
+        self.assertIn("CSV line 3: Duplicate key", schedule.warnings[0])
+
+    def test_missing_required_text_and_negative_numeric_rows_are_skipped(self):
+        self.write_rows([[" ", "141", "D01", "DED", "8W1", "4", "12", "30", "Smith,Jordan"],
+                         ["BIO", "141", "D01", "DED", "8W1", "4", "-1", "30", "Smith,Jordan"]])
+        schedule = Schedule()
+        self.assertEqual(schedule.load_csv(self.path), 0)
+        self.assertEqual(len(schedule.warnings), 2)
+
+    def test_extra_csv_field_is_reported(self):
+        self.write_rows([["BIO", "141", "D01", "DED", "8W1", "4", "12", "30", "Smith,Jordan", "extra"]])
+        schedule = Schedule()
+        self.assertEqual(schedule.load_csv(self.path), 0)
+        self.assertIn("Too many fields", schedule.warnings[0])
+
+    def test_truncated_row_is_reported(self):
+        self.write_rows([["BIO", "141", "D01"]])
+        schedule = Schedule()
+        self.assertEqual(schedule.load_csv(self.path), 0)
+        self.assertIn("skipped", schedule.warnings[0])
+
+    def test_broken_csv_quotes_stop_loading(self):
+        self.path.write_text(",".join(Schedule.REQUIRED_COLUMNS) + '\n"unterminated', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Invalid CSV"):
+            Schedule().load_csv(self.path)
+
+    def test_nonstring_search_criteria_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must be text"):
+            Schedule().search(catalog=141)
+
+
+class SuppliedCsvTests(unittest.TestCase):
+    def test_full_surname_search_includes_all_lecture_and_lab_rows(self):
+        schedule = Schedule()
+        schedule.load_csv(Path(__file__).resolve().parents[1] / "courses.csv")
+        self.assertEqual([item.get_key() for item in schedule.search(instructor="abrahams")],
+                         [("BIO", "141", "D01"), ("BIO", "142", "D01"),
+                          ("BIO", "142", "D01L"), ("BIO", "142", "D02"),
+                          ("BIO", "142", "D02L")])
+
+    def test_known_source_rows_and_read_only_loading(self):
+        path = Path(__file__).resolve().parents[1] / "courses.csv"
+        before = path.read_bytes()
+        schedule = Schedule()
+        schedule.load_csv(path)
+        first = schedule.get_section("BIO", "141", "D01")
+        self.assertEqual((first.instructor, first.units, first.tot_enrl, first.cap_enrl),
+                         ("Abrahams,Shaheem", 4, 19, 30))
+        second = schedule.get_section("ITE", "115", "D01")
+        self.assertEqual((second.instructor, second.units, second.tot_enrl, second.cap_enrl),
+                         ("Jones,Doretha", 3, 19, 24))
+        self.assertEqual(schedule.search("BIO", "141", instructor="Abrahams"), [first])
+        self.assertEqual(before, path.read_bytes())
+
+
 if __name__ == "__main__":
     unittest.main()

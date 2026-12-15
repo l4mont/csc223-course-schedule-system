@@ -51,7 +51,10 @@ class Schedule:
                             component=row["Component"], session=row["Session"],
                             units=int(row["Units"]), tot_enrl=int(row["TotEnrl"]),
                             cap_enrl=int(row["CapEnrl"]), instructor=row["Instructor"])
-                        added += self.add_entry(item)
+                        stored = self.add_entry(item)
+                        added += stored
+                        if not stored:
+                            self.warnings[-1] = f"CSV line {reader.line_num}: {self.warnings[-1]}"
                     except (TypeError, ValueError) as error:
                         self.warnings.append(f"CSV line {reader.line_num}: skipped ({error}).")
             except csv.Error as error:

@@ -1,0 +1,26 @@
+Recorded console run: python main.py
+Input lines supplied in order: ['2', 'BIO', '141', 'D01', '0']
+
+Loaded 173 course sections from courses.csv.
+Warning: CSV line 167: Duplicate key ('UMS', '107', 'D01'): later record skipped.
+
+COURSE SCHEDULE SYSTEM
+1. Display the full schedule
+2. Find a course section by full key
+3. Search by any combination of key fields
+4. Search by instructor surname
+5. Search by key fields AND instructor surname
+0. Exit
+Choice: Subject: Catalog: Section: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+----------------------------------------------------------------------
+BIO     141     D01      DED   8W1         4     19     30  Abrahams,Shaheem
+Total results: 1
+
+COURSE SCHEDULE SYSTEM
+1. Display the full schedule
+2. Find a course section by full key
+3. Search by any combination of key fields
+4. Search by instructor surname
+5. Search by key fields AND instructor surname
+0. Exit
+Choice: Goodbye.
