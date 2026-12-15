@@ -1,0 +1,3 @@
+Visual Studio 2026 Community GUI verification
+CourseSchedule.pyproj loaded with Python 3.14 (64-bit) selected. main.py is the startup file. Ctrl+F5 launched the program, loaded 173 course sections, showed the duplicate-input warning and displayed all six required menu choices plus exit. The program was observed waiting for Choice input.
+The 35-test unittest suite and both complete menu sessions were verified separately through Python 3.14.7 command-line execution. No claim is made that those tests ran through Visual Studio Test Explorer.
