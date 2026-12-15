@@ -1,5 +1,9 @@
 """Controlled tests for the course schedule. Author: Emory Bruington."""
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stdout
+from io import StringIO
+from main import run_menu, main
 import csv
 import tempfile
 from pathlib import Path
@@ -145,6 +149,51 @@ class SearchTests(unittest.TestCase):
         self.schedule.search(instructor="Smith")
         self.assertEqual(self.schedule.all_entries(), before)
         self.assertEqual(self.schedule.search("BIO", "141", "D01"), [self.first])
+
+
+class MenuTests(unittest.TestCase):
+    def setUp(self):
+        self.schedule = Schedule()
+        self.schedule.add_entry(make_item())
+
+    def session(self, inputs):
+        out = StringIO()
+        with patch("builtins.input", side_effect=inputs), redirect_stdout(out):
+            run_menu(self.schedule)
+        return out.getvalue()
+
+    def test_full_key_search_then_exit(self):
+        text = self.session(["2", "bio", "141", "d01", "0"])
+        self.assertIn("Smith,Jordan", text)
+        self.assertIn("Total results: 1", text)
+        self.assertTrue(text.rstrip().endswith("Goodbye."))
+
+    def test_invalid_choice_no_match_and_blank_search_recover(self):
+        text = self.session(["wrong", "3", "ZZZ", "", "", "3", "", "", "", "0"])
+        self.assertIn("Invalid selection", text)
+        self.assertIn("No matching courses found.", text)
+        self.assertIn("Enter at least one search field.", text)
+        self.assertIn("Total results: 0", text)
+
+    def test_surname_and_combined_menu_options(self):
+        text = self.session(["4", " SMITH ", "5", "BIO", "141", "", "Smith", "0"])
+        self.assertEqual(text.count("Total results: 1"), 2)
+
+    def test_display_all_and_incomplete_full_key(self):
+        text = self.session(["1", "2", "BIO", "141", "", "0"])
+        self.assertIn("Total results: 1", text)
+        self.assertIn("must be nonblank", text)
+
+    def test_missing_csv_is_reported_without_a_traceback(self):
+        out = StringIO()
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(out):
+            code = main(Path(folder) / "missing.csv")
+        self.assertEqual(code, 1)
+        self.assertIn("Cannot open missing.csv", out.getvalue())
+
+    def test_end_of_input_exits_cleanly(self):
+        text = self.session([EOFError()])
+        self.assertIn("Goodbye.", text)
 
 
 if __name__ == "__main__":
