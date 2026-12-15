@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.vs/
+.venv/
+*.user
+*.suo
+*.sln
+*.slnx
+UpgradeLog.htm
+_UpgradeReport_Files/
+.env
+~$*
