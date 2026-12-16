@@ -89,9 +89,14 @@ class BSTMap:
     # A correct, recursive implementation should compute
     # the number of edges on the longest root-to-leaf path.
     #
-    # def height(self):
-    #     """Return the height of the BST (students must implement)."""
-    #     pass
+    def height(self):
+        """Return the BST height in edges, computed from child links."""
+        def height_at(node):
+            if node is None:
+                return -1
+            return 1 + max(height_at(node.left), height_at(node.right))
+
+        return height_at(self._root)
     # ---------------------------------------------------------
 
 
@@ -242,8 +247,13 @@ class AVLTreeMap:
     #   - root only: height = 0
     #   - compute edges on deepest path
     #
-    # def height(self):
-    #     """Return the height of the AVL tree (students must implement)."""
-    #     pass
+    def height(self):
+        """Return the AVL tree height in edges, computed from child links."""
+        def height_at(node):
+            if node is None:
+                return -1
+            return 1 + max(height_at(node.left), height_at(node.right))
+
+        return height_at(self._root)
     # ---------------------------------------------------------
 
