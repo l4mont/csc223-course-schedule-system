@@ -1,0 +1,15 @@
+Python version: 3.13.5 (Linux CLI)
+CSV data rows: 521
+Rows marked DUP: 12
+Unique normalized composite keys: 509
+BST height (edges): 508
+AVL height (edges): 8
+First-seen unique keys are already in increasing tuple order: True
+Both full listings equal: True
+Warning count: 12 for BST, 12 for AVL
+AIR 154 01HL instructor: Scott,Terrence D
+ETR 237 B20H first-record instructor: Frank,Jean F
+CSV SHA-256: 8790b4dcb97b3cded28607c80597a65d797e3e3048d13e9466905889c0bdcef2
+CSV byte-for-byte equal to the supplied file: True
+Restoring only the two height-method TODO placeholders produces the original starter bytes exactly: True
+Visual Studio configuration: main.py startup; all project file paths verified. Windows IDE GUI launch not performed.

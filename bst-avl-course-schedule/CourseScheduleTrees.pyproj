@@ -14,7 +14,9 @@
     <Compile Include="schedule.py" />
     <Compile Include="schedule_item.py" />
     <Compile Include="search_trees.py" />
+    <Compile Include="test_schedule_trees.py" />
     <Content Include="courses_2023.csv" />
+    <Content Include="README.md" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
 </Project>

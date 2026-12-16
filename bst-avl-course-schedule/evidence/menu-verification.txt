@@ -1,0 +1,72 @@
+Command: python main.py
+Inputs supplied through stdin (in order; empty string = blank):
+["6", "1", "1", "2", "AIR", "154", "01HL", "3", "AIR", "154", "", "4", "Scott", "5", "AIR", "154", "", "Scott", "3", "ZZZ", "", "", "7", "6", "2", "1", "2", "AIR", "154", "01HL", "3", "AIR", "154", "", "4", "Scott", "5", "AIR", "154", "", "Scott", "3", "ZZZ", "", "", "7", "6", "wrong", "9", "6", "BST", "0"]
+
+Selected output lines from the actual run (509-row lists abbreviated):
+Active backend: BST
+Choice: Select backend (1=BST, 2=AVL): Active backend: BST
+Active backend: BST
+Choice: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 509
+Active backend: BST
+Choice: Subject: Catalog: Section: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 1
+Active backend: BST
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 2
+Active backend: BST
+Choice: Instructor surname: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 6
+Active backend: BST
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 2
+Active backend: BST
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+No matching courses found.
+Total results: 0
+Active backend: BST
+Choice: BST tree height: 508 edges
+Active backend: BST
+Choice: Select backend (1=BST, 2=AVL): Active backend: AVL
+Active backend: AVL
+Choice: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 509
+Active backend: AVL
+Choice: Subject: Catalog: Section: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 1
+Active backend: AVL
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 2
+Active backend: AVL
+Choice: Instructor surname: Subject Catalog Section  Type  Session Units Enroll    Cap  Instructor
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 6
+Active backend: AVL
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+AIR     154     01HL     LAB   1           0     14     20  Scott,Terrence D
+Total results: 2
+Active backend: AVL
+Choice: Leave irrelevant fields blank; enter at least one criterion.
+No matching courses found.
+Total results: 0
+Active backend: AVL
+Choice: AVL tree height: 8 edges
+Active backend: AVL
+Choice: Select backend (1=BST, 2=AVL): Invalid backend. Choose BST or AVL.
+Active backend: AVL
+Choice: Invalid selection. Choose 0 through 7.
+Active backend: AVL
+Choice: Select backend (1=BST, 2=AVL): Active backend: BST
+Active backend: BST
+Choice: Goodbye.
+
+Independent comparison of captured output: all six result displays were identical between BST and AVL, including both complete 509-row listings.
+Process exit code: 0
