@@ -1,0 +1,4 @@
+*.py -text
+*.csv -text
+*.docx -text
+*.pdf -text
